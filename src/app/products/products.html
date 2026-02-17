@@ -1,0 +1,18 @@
+<div class="filter">
+  <button (click)="setCategory('All')">All</button>
+  <button (click)="setCategory('Hot')">Hot</button>
+  <button (click)="setCategory('Cold')">Cold</button>
+</div>
+
+<div class="menu-container">
+  <div class="menu-card" *ngFor="let item of filteredProducts">
+
+    <h3>{{ item.name }}</h3>
+    <p class="price">₱{{ item.price }}</p>
+
+    <button (click)="addToCart(item)">
+      Add to Cart
+    </button>
+
+  </div>
+</div>

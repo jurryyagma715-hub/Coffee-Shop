@@ -1,33 +1,39 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-</head>
-<body>
-  <nav>
-    <ul>
-        <li><a href="#">Home</a></li>
-        <li><a href="#">Menu</a></li>
-        <li><a href="#">About</a></li>
-        <li><a href="#">Contact</a></li>
-        <li><a href="#" id="cart">Shopping Cart</a></li>
-    </ul>
-  </nav>
-
-  <div id="shopping-cart">
-    <h2>Your Shopping Cart</h2>
-    <p>No items in cart.</p>
+<nav class="navbar">
+  <div class="nav-left">
+    <a>Home</a>
+    <a>Menu</a>
+    <a>About</a>
+    <a>Contact</a>
   </div>
 
-  <div class="menu">
-    <h2>Menu</h2>
-    <ul>
-        <li>Hot Choco Coffee - <span class="price">₱50</span></li>
-        <li>Ice Milk Coffee - <span class="price">₱55</span></li>
-        <li>Regular Coffee - <span class="price">₱25</span></li>
-    </ul>
+  <div class="nav-right">
+    🛒 Cart: {{ cartCount }} | Total: ₱{{ totalPrice }}
+  </div>
+</nav>
+
+<section class="cart-section">
+  <h2>Your Shopping Cart</h2>
+  <p *ngIf="cartCount === 0">No items in cart.</p>
+</section>
+
+<div class="filter">
+  <button (click)="setCategory('All')">All</button>
+  <button (click)="setCategory('Hot')">Hot</button>
+  <button (click)="setCategory('Cold')">Cold</button>
 </div>
-</body>
-</html>
+
+<div class="products">
+  <div class="product-card" *ngFor="let item of filteredProducts">
+
+    <img [src]="item.image" alt="{{ item.name }}">
+
+    <h3>{{ item.name }}</h3>
+
+    <p class="price">₱{{ item.price }}</p>
+
+    <button (click)="addToCart(item)">
+      Add to Cart
+    </button>
+
+  </div>
+</div>
